@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PREVED MEDVED — $PRVD on stonks.pump</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Bungee&family=VT323&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grass:#6fae3f;
+    --grass-deep:#3d6b1f;
+    --sky:#1d3a8a;
+    --sky-deep:#0c1d52;
+    --bear:#8a4a2a;
+    --bear-shadow:#5b2f17;
+    --cream:#f3e7c9;
+    --paper:#e9dab1;
+    --ink:#1a0f08;
+    --blood:#c12a1c;
+    --gold:#e4b73f;
+    --ton:#0098ea;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    cursor:default;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      radial-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
+      radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 1px;
+    pointer-events:none;
+    z-index:9999;
+    mix-blend-mode:multiply;
+    opacity:.6;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 40px;
+    background:var(--cream);
+    border-bottom:3px solid var(--ink);
+    box-shadow:0 4px 0 var(--ink);
+  }
+  .nav-brand{
+    display:flex;align-items:center;gap:14px;
+    font-family:'Bungee', sans-serif;
+    font-size:18px;letter-spacing:.04em;
+  }
+  .nav-brand img{
+    width:40px;height:40px;object-fit:contain;
+    transform:rotate(-6deg);
+    transition:transform .3s cubic-bezier(.6,-.5,.4,1.6);
+  }
+  .nav-brand:hover img{transform:rotate(20deg) scale(1.15)}
+  .nav-links{display:flex;gap:34px;font-family:'Bungee', sans-serif;font-size:13px;letter-spacing:.08em}
+  .nav-links a{color:var(--ink);text-decoration:none;position:relative;padding:4px 0}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;height:3px;width:0;
+    background:var(--blood);transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    font-family:'Bungee', sans-serif;font-size:12px;
+    background:var(--ink);color:var(--cream);
+    padding:10px 18px;border:none;cursor:pointer;
+    letter-spacing:.1em;
+    box-shadow:4px 4px 0 var(--blood);
+    transition:all .15s ease;
+    text-decoration:none;display:inline-block;
+  }
+  .nav-cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blood)}
+  .nav-cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--blood)}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    padding:140px 40px 80px;
+    background:
+      radial-gradient(ellipse at 20% 80%, var(--grass-deep) 0%, transparent 50%),
+      linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 35%, var(--grass) 70%, var(--grass-deep) 100%);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stain{position:absolute;border-radius:50%;filter:blur(40px);opacity:.4;pointer-events:none}
+  .stain-1{width:500px;height:500px;background:var(--blood);top:-100px;right:-80px;opacity:.18}
+  .stain-2{width:400px;height:400px;background:var(--gold);bottom:-100px;left:-50px;opacity:.22}
+  .stain-3{width:300px;height:300px;background:var(--ton);top:30%;left:20%;opacity:.15;animation:drift 18s ease-in-out infinite}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-40px)}}
+  .cloud{position:absolute;width:120px;height:30px;background:var(--cream);border-radius:50px;opacity:.6;filter:blur(2px)}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:var(--cream);border-radius:50%}
+  .cloud::before{width:50px;height:50px;top:-20px;left:20px}
+  .cloud::after{width:35px;height:35px;top:-12px;right:25px}
+  .cloud-1{top:18%;left:10%;animation:float 22s linear infinite}
+  .cloud-2{top:28%;right:15%;animation:float 28s linear infinite reverse}
+  @keyframes float{0%{transform:translateX(-100px)}100%{transform:translateX(calc(100vw + 100px))}}
+
+  .hero-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+    max-width:1400px;width:100%;align-items:center;
+    position:relative;z-index:2;
+  }
+  .hero-text{color:var(--cream)}
+  .hero-eyebrow{
+    font-family:'VT323', monospace;font-size:22px;
+    color:var(--gold);letter-spacing:.3em;margin-bottom:20px;
+    display:inline-block;padding:6px 12px;
+    background:rgba(0,0,0,.4);border:1px dashed var(--gold);
+  }
+  h1.hero-title{
+    font-family:'Bungee Shade', cursive;
+    font-size:clamp(60px, 10vw, 140px);line-height:.85;
+    color:var(--cream);
+    text-shadow:6px 6px 0 var(--blood),12px 12px 0 var(--ink);
+    margin-bottom:30px;transform:rotate(-2deg);
+    animation:wobble 6s ease-in-out infinite;
+  }
+  @keyframes wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1deg)}}
+  .hero-sub{
+    font-family:'Cormorant Garamond', serif;font-style:italic;
+    font-size:24px;line-height:1.4;margin-bottom:30px;
+    max-width:500px;color:var(--paper);
+  }
+  .hero-quote{
+    font-family:'VT323', monospace;font-size:18px;
+    color:var(--gold);border-left:3px solid var(--gold);
+    padding-left:14px;margin-bottom:40px;max-width:480px;
+  }
+  .hero-buttons{display:flex;gap:18px;flex-wrap:wrap}
+  .btn{
+    font-family:'Bungee', sans-serif;font-size:14px;letter-spacing:.1em;
+    padding:18px 28px;text-decoration:none;border:3px solid var(--ink);
+    cursor:pointer;transition:all .15s ease;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-primary{background:var(--gold);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+  .btn-primary:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+  .btn-primary:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .btn-secondary{background:var(--ton);color:var(--cream);box-shadow:6px 6px 0 var(--ink)}
+  .btn-secondary:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+
+  .hero-bear{position:relative;display:flex;justify-content:center;align-items:center}
+  .hero-bear img{
+    width:100%;max-width:520px;
+    filter:drop-shadow(20px 20px 0 var(--ink));
+    animation:bear-bob 4s ease-in-out infinite;
+    transform-origin:bottom center;
+  }
+  @keyframes bear-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(3deg)}}
+  .speech{
+    position:absolute;top:-30px;right:-20px;
+    background:var(--cream);border:4px solid var(--ink);
+    padding:24px 32px;font-family:'Bungee', sans-serif;
+    font-size:42px;color:var(--blood);transform:rotate(8deg);
+    box-shadow:8px 8px 0 var(--ink);
+    animation:speech-pop 3s ease-in-out infinite;
+  }
+  .speech::after{
+    content:"";position:absolute;bottom:-30px;left:30px;
+    width:0;height:0;border:18px solid transparent;
+    border-top-color:var(--ink);border-bottom:0;
+  }
+  .speech::before{
+    content:"";position:absolute;bottom:-22px;left:34px;
+    width:0;height:0;border:14px solid transparent;
+    border-top-color:var(--cream);border-bottom:0;z-index:1;
+  }
+  @keyframes speech-pop{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(6deg) scale(1.05)}}
+
+  .launchpad-badge{
+    display:inline-flex;align-items:center;gap:10px;
+    margin-top:30px;padding:10px 16px;
+    background:rgba(0,0,0,.5);border:2px solid var(--gold);
+    font-family:'VT323', monospace;font-size:18px;
+    color:var(--gold);letter-spacing:.1em;
+  }
+  .launchpad-badge .pulse{
+    width:10px;height:10px;background:var(--blood);border-radius:50%;
+    animation:pulse-dot 1.5s infinite;
+  }
+  @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+
+  /* TICKER */
+  .ticker-strip{
+    background:var(--ink);color:var(--gold);padding:14px 0;
+    overflow:hidden;border-top:3px solid var(--blood);
+    border-bottom:3px solid var(--blood);position:relative;
+  }
+  .ticker-track{
+    display:flex;gap:60px;animation:ticker 30s linear infinite;
+    white-space:nowrap;font-family:'Bungee', sans-serif;
+    font-size:18px;letter-spacing:.15em;
+  }
+  .ticker-track span{display:inline-flex;align-items:center;gap:12px}
+  .ticker-track .dot{color:var(--blood);font-size:24px}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* LORE */
+  .lore{padding:120px 40px;background:var(--paper);position:relative;overflow:hidden}
+  .lore::before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(45deg, transparent, transparent 80px, rgba(26,15,8,0.03) 80px, rgba(26,15,8,0.03) 81px);
+    pointer-events:none;
+  }
+  .section-header{max-width:1200px;margin:0 auto 80px;text-align:center;position:relative}
+  .section-eyebrow{
+    font-family:'VT323', monospace;font-size:20px;letter-spacing:.4em;
+    color:var(--blood);margin-bottom:14px;
+  }
+  .section-title{
+    font-family:'Bungee Shade', cursive;
+    font-size:clamp(48px, 7vw, 96px);
+    color:var(--ink);line-height:.9;
+    text-shadow:4px 4px 0 var(--blood);
+  }
+  .lore-content{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .lore-image{
+    border:6px solid var(--ink);box-shadow:14px 14px 0 var(--blood);
+    transform:rotate(-3deg);transition:transform .4s ease;
+    width:100%;display:block;
+  }
+  .lore-image:hover{transform:rotate(0deg) scale(1.02)}
+  .lore-text{font-size:19px;line-height:1.7;color:var(--ink)}
+  .lore-text p{margin-bottom:22px}
+  .lore-text p::first-letter{
+    font-family:'Bungee Shade', cursive;font-size:64px;
+    float:left;line-height:1;margin-right:10px;color:var(--blood);
+  }
+  .lore-text .no-drop::first-letter{
+    font-family:inherit;font-size:inherit;float:none;margin:0;color:inherit;
+  }
+
+  .prophecies{
+    margin-top:120px;max-width:1400px;margin-left:auto;margin-right:auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  }
+  .prophecy{
+    background:var(--cream);border:4px solid var(--ink);
+    padding:36px 28px;position:relative;
+    box-shadow:8px 8px 0 var(--ink);transition:all .25s ease;
+  }
+  .prophecy:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--blood)}
+  .prophecy-num{
+    font-family:'Bungee Shade', cursive;font-size:64px;
+    color:var(--blood);line-height:1;margin-bottom:16px;
+  }
+  .prophecy h3{
+    font-family:'Bungee', sans-serif;font-size:18px;
+    margin-bottom:14px;letter-spacing:.04em;
+  }
+  .prophecy p{font-size:16px;line-height:1.6;color:var(--bear-shadow)}
+  .prophecy-stamp{
+    position:absolute;top:14px;right:14px;
+    font-family:'VT323', monospace;font-size:13px;
+    color:var(--blood);border:1px dashed var(--blood);
+    padding:2px 6px;transform:rotate(8deg);
+  }
+
+  /* TOKENOMICS */
+  .tokenomics{
+    padding:120px 40px;background:var(--ink);
+    color:var(--cream);position:relative;overflow:hidden;
+  }
+  .tokenomics::before{
+    content:"ПРЕВЕД ПРЕВЕД ПРЕВЕД ПРЕВЕД ПРЕВЕД";
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%) rotate(-15deg);
+    font-family:'Bungee Shade', cursive;font-size:200px;
+    color:var(--bear-shadow);opacity:.08;
+    white-space:nowrap;pointer-events:none;letter-spacing:.1em;
+  }
+  .tokenomics .section-title{color:var(--cream);text-shadow:4px 4px 0 var(--blood)}
+  .tokenomics .section-eyebrow{color:var(--gold)}
+  .tokenomics-grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:30px;
+    position:relative;z-index:2;
+  }
+  .stat-block{
+    border:4px solid var(--cream);padding:36px;
+    background:rgba(243,231,201,0.04);position:relative;
+  }
+  .stat-block::before{
+    content:"";position:absolute;top:-4px;left:-4px;
+    width:40px;height:40px;
+    border-top:4px solid var(--gold);border-left:4px solid var(--gold);
+  }
+  .stat-block::after{
+    content:"";position:absolute;bottom:-4px;right:-4px;
+    width:40px;height:40px;
+    border-bottom:4px solid var(--gold);border-right:4px solid var(--gold);
+  }
+  .stat-label{
+    font-family:'VT323', monospace;font-size:18px;
+    color:var(--gold);letter-spacing:.2em;margin-bottom:8px;
+  }
+  .stat-value{
+    font-family:'Bungee', sans-serif;font-size:36px;
+    margin-bottom:12px;word-break:break-all;line-height:1.1;
+  }
+  .stat-desc{
+    font-family:'Cormorant Garamond', serif;font-style:italic;
+    font-size:16px;color:var(--paper);line-height:1.5;
+  }
+  .stat-tag{
+    display:inline-block;font-family:'VT323', monospace;
+    font-size:14px;background:var(--blood);color:var(--cream);
+    padding:3px 8px;margin-top:10px;letter-spacing:.1em;
+  }
+  .ca-box{
+    grid-column:1/-1;background:var(--blood);color:var(--cream);
+    padding:30px;border:4px solid var(--cream);
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:20px;box-shadow:10px 10px 0 var(--gold);
+  }
+  .ca-box .stat-label{color:var(--cream)}
+  .ca-value{
+    font-family:'VT323', monospace;font-size:18px;
+    word-break:break-all;flex:1;min-width:300px;
+  }
+  .copy-btn{
+    font-family:'Bungee', sans-serif;
+    background:var(--cream);color:var(--ink);
+    border:none;padding:14px 24px;cursor:pointer;
+    letter-spacing:.1em;font-size:13px;transition:all .15s ease;
+  }
+  .copy-btn:hover{background:var(--gold)}
+
+  .bonding-viz{
+    grid-column:1/-1;background:rgba(228,183,63,0.05);
+    border:4px dashed var(--gold);padding:36px;margin-top:10px;
+  }
+  .bonding-viz h3{
+    font-family:'Bungee', sans-serif;font-size:22px;
+    color:var(--gold);margin-bottom:12px;letter-spacing:.05em;
+  }
+  .bonding-viz p{
+    font-family:'Cormorant Garamond', serif;font-style:italic;
+    font-size:17px;color:var(--paper);margin-bottom:20px;line-height:1.5;
+  }
+  .progress-bar{
+    background:rgba(243,231,201,0.1);height:42px;
+    border:2px solid var(--cream);position:relative;overflow:hidden;
+  }
+  .progress-fill{
+    background:repeating-linear-gradient(45deg, var(--blood) 0px, var(--blood) 12px, var(--gold) 12px, var(--gold) 24px);
+    height:100%;width:0%;transition:width 2s ease;
+    display:flex;align-items:center;justify-content:flex-end;
+    padding-right:14px;font-family:'Bungee', sans-serif;
+    font-size:13px;color:var(--ink);letter-spacing:.1em;
+  }
+  .progress-labels{
+    display:flex;justify-content:space-between;margin-top:10px;
+    font-family:'VT323', monospace;font-size:14px;
+    color:var(--paper);letter-spacing:.1em;
+  }
+
+  /* LAUNCH PATH */
+  .launch-path{padding:120px 40px;background:var(--paper);position:relative;overflow:hidden}
+  .launch-path::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 20%, rgba(0,152,234,0.08) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  .stonks-callout{
+    max-width:1100px;margin:0 auto 60px;
+    background:var(--ink);color:var(--cream);
+    padding:40px;border:4px solid var(--ink);
+    box-shadow:14px 14px 0 var(--ton);
+    display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;
+  }
+  .stonks-callout .icon-block{
+    width:90px;height:90px;background:var(--ton);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bungee Shade', cursive;font-size:42px;
+    border:3px solid var(--cream);
+  }
+  .stonks-callout h3{
+    font-family:'Bungee', sans-serif;font-size:24px;
+    margin-bottom:8px;letter-spacing:.04em;
+  }
+  .stonks-callout p{
+    font-family:'Cormorant Garamond', serif;font-size:18px;
+    line-height:1.5;color:var(--paper);
+  }
+  .stonks-callout a{color:var(--gold);text-decoration:underline}
+
+  .path-steps{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .step{
+    background:var(--cream);border:4px solid var(--ink);
+    padding:28px;position:relative;
+    box-shadow:8px 8px 0 var(--ink);transition:all .25s ease;
+  }
+  .step:hover{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ton)}
+  .step-num{
+    font-family:'Bungee Shade', cursive;font-size:48px;
+    color:var(--ton);line-height:1;margin-bottom:12px;
+  }
+  .step h4{
+    font-family:'Bungee', sans-serif;font-size:16px;
+    margin-bottom:10px;letter-spacing:.04em;
+  }
+  .step p{font-size:15px;line-height:1.5;color:var(--bear-shadow)}
+  .step code{
+    display:inline-block;background:var(--ink);color:var(--gold);
+    padding:2px 6px;font-family:'VT323',monospace;font-size:14px;
+    margin-top:8px;
+  }
+
+  /* RITES */
+  .rites{
+    padding:120px 40px;
+    background:linear-gradient(180deg, var(--grass-deep) 0%, var(--grass) 100%);
+    color:var(--cream);position:relative;overflow:hidden;
+  }
+  .rites .section-title{color:var(--cream);text-shadow:4px 4px 0 var(--ink)}
+  .rites .section-eyebrow{color:var(--paper)}
+  .rites-list{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+  .rite{
+    background:var(--cream);color:var(--ink);
+    border:4px solid var(--ink);padding:30px 40px;
+    display:grid;grid-template-columns:80px 1fr auto;
+    gap:30px;align-items:center;
+    box-shadow:8px 8px 0 var(--ink);transition:all .25s ease;
+  }
+  .rite:nth-child(odd){transform:translateX(-20px)}
+  .rite:nth-child(even){transform:translateX(20px)}
+  .rite:hover{transform:translateX(0) scale(1.02);box-shadow:14px 14px 0 var(--blood)}
+  .rite-num{font-family:'Bungee Shade', cursive;font-size:52px;color:var(--blood);line-height:1}
+  .rite-content h3{font-family:'Bungee', sans-serif;font-size:22px;margin-bottom:8px}
+  .rite-content p{font-size:17px;line-height:1.5;color:var(--bear-shadow)}
+  .rite-status{
+    font-family:'VT323', monospace;font-size:14px;letter-spacing:.2em;
+    padding:6px 12px;border:2px dashed var(--ink);white-space:nowrap;
+  }
+  .status-done{background:var(--gold);color:var(--ink)}
+  .status-active{background:var(--blood);color:var(--cream);animation:pulse 1.5s infinite}
+  .status-soon{background:transparent;color:var(--ink)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+  /* GALLERY */
+  .gallery{padding:120px 40px;background:var(--cream)}
+  .gallery-grid{
+    max-width:1400px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+  }
+  .gal-item{
+    border:4px solid var(--ink);overflow:hidden;position:relative;
+    box-shadow:8px 8px 0 var(--ink);transition:all .3s ease;background:var(--paper);
+  }
+  .gal-item:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:14px 14px 0 var(--blood)}
+  .gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+  .gal-1{grid-column:span 5;grid-row:span 2;min-height:420px}
+  .gal-2{grid-column:span 4;min-height:200px}
+  .gal-3{grid-column:span 3;min-height:200px}
+  .gal-4{
+    grid-column:span 3;min-height:200px;background:var(--ink);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bungee Shade', cursive;font-size:32px;text-align:center;padding:20px;
+  }
+  .gal-5{
+    grid-column:span 4;min-height:200px;background:var(--blood);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'VT323', monospace;font-size:22px;text-align:center;padding:30px;line-height:1.3;
+  }
+
+  /* FAQ */
+  .faq{padding:120px 40px;background:var(--paper)}
+  .faq-list{max-width:900px;margin:0 auto}
+  .faq-item{
+    background:var(--cream);border:3px solid var(--ink);
+    margin-bottom:18px;box-shadow:6px 6px 0 var(--ink);
+  }
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;
+    padding:24px 28px;font-family:'Bungee', sans-serif;
+    font-size:17px;letter-spacing:.04em;color:var(--ink);cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+  }
+  .faq-q::after{
+    content:"+";font-size:32px;color:var(--blood);
+    transition:transform .25s ease;line-height:1;
+  }
+  .faq-item.open .faq-q::after{transform:rotate(45deg)}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    font-size:17px;line-height:1.6;color:var(--bear-shadow);
+  }
+  .faq-item.open .faq-a{max-height:400px;padding:0 28px 24px}
+
+  /* FOOTER */
+  footer{
+    background:var(--ink);color:var(--cream);
+    padding:80px 40px 40px;border-top:6px solid var(--blood);position:relative;
+  }
+  .footer-grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:2fr 1fr 1fr;
+    gap:60px;margin-bottom:60px;
+  }
+  .footer-brand h2{
+    font-family:'Bungee Shade', cursive;font-size:48px;
+    color:var(--gold);text-shadow:3px 3px 0 var(--blood);margin-bottom:16px;
+  }
+  .footer-brand p{
+    font-family:'Cormorant Garamond', serif;font-style:italic;
+    font-size:18px;color:var(--paper);max-width:400px;line-height:1.5;
+  }
+  .footer-col h4{
+    font-family:'Bungee', sans-serif;font-size:14px;letter-spacing:.2em;
+    color:var(--gold);margin-bottom:20px;
+  }
+  .footer-col a{
+    display:block;color:var(--cream);text-decoration:none;
+    font-family:'VT323', monospace;font-size:18px;
+    margin-bottom:10px;transition:color .15s;
+  }
+  .footer-col a:hover{color:var(--blood)}
+  .footer-bottom{
+    max-width:1200px;margin:0 auto;
+    border-top:1px dashed var(--paper);padding-top:30px;
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:20px;
+    font-family:'VT323', monospace;font-size:16px;color:var(--paper);
+  }
+  .footer-bear{
+    position:absolute;bottom:0;right:40px;width:140px;
+    transform:rotate(-15deg) translateY(20px);
+    opacity:.4;pointer-events:none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px){
+    nav{padding:14px 20px}
+    .nav-links{display:none}
+    .hero{padding:120px 20px 60px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .lore{padding:80px 20px}
+    .lore-content{grid-template-columns:1fr;gap:40px}
+    .prophecies{grid-template-columns:1fr;margin-top:60px}
+    .tokenomics{padding:80px 20px}
+    .tokenomics-grid{grid-template-columns:1fr;gap:24px}
+    .launch-path{padding:80px 20px}
+    .stonks-callout{grid-template-columns:1fr;text-align:center;padding:30px}
+    .path-steps{grid-template-columns:1fr;gap:18px}
+    .rites{padding:80px 20px}
+    .rite{grid-template-columns:1fr;text-align:center;padding:24px}
+    .rite:nth-child(odd),.rite:nth-child(even){transform:none}
+    .gallery{padding:80px 20px}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .gal-1,.gal-2,.gal-3,.gal-4,.gal-5{grid-column:span 2;grid-row:span 1;min-height:240px}
+    .faq{padding:80px 20px}
+    .footer-grid{grid-template-columns:1fr;gap:40px}
+    h1.hero-title{font-size:60px}
+    .speech{font-size:28px;padding:16px 22px;top:-10px;right:0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <img src="logo.webp" alt="Preved Medved" />
+    <span>PREVED&nbsp;MEDVED</span>
+  </div>
+  <div class="nav-links">
+    <a href="#lore">THE LORE</a>
+    <a href="#tokenomics">TOKENOMICS</a>
+    <a href="#launch">LAUNCH PATH</a>
+    <a href="#rites">THE RITES</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="https://stonkslabs.com" target="_blank" rel="noopener" class="nav-cta">BUY ON STONKS ▲</a>
+</nav>
+
+<section class="hero">
+  <div class="stain stain-1"></div>
+  <div class="stain stain-2"></div>
+  <div class="stain stain-3"></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="hero-eyebrow">EST. 2006 // RESURRECTED ON TON</span>
+      <h1 class="hero-title">PREVED<br/>MEDVED</h1>
+      <p class="hero-sub">The first meme of the Russian internet has emerged from the watercolor wilderness of 2006 to greet The Open Network. Twenty years sleeping in a forest of forgotten servers. He has chosen TON because TON is also a forest.</p>
+      <p class="hero-quote">"He saw two lovers in a clearing. He raised both paws. He said only one word. The chain remembered."</p>
+      <div class="hero-buttons">
+        <a href="https://stonkslabs.com" target="_blank" rel="noopener" class="btn btn-primary">▲ BUY $PRVD ON STONKS.PUMP</a>
+        <a href="#lore" class="btn btn-secondary">READ THE LORE</a>
+      </div>
+      <div class="launchpad-badge">
+        <span class="pulse"></span>
+        LIVE ON STONKS.PUMP // VIRTUAL LP // 100M SUPPLY // LP BURNED
+      </div>
+    </div>
+    <div class="hero-bear">
+      <div class="speech">ПРЕВЕД!</div>
+      <img src="logo.webp" alt="Preved Medved bear" />
+    </div>
+  </div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>$PRVD</span><span class="dot">●</span>
+    <span>ПРЕВЕД, МЕДВЕД</span><span class="dot">●</span>
+    <span>STONKS.PUMP</span><span class="dot">●</span>
+    <span>BUILT ON TON</span><span class="dot">●</span>
+    <span>100M SUPPLY</span><span class="dot">●</span>
+    <span>LP BURNED</span><span class="dot">●</span>
+    <span>0/0 TAX</span><span class="dot">●</span>
+    <span>$PRVD</span><span class="dot">●</span>
+    <span>ПРЕВЕД, МЕДВЕД</span><span class="dot">●</span>
+    <span>STONKS.PUMP</span><span class="dot">●</span>
+    <span>BUILT ON TON</span><span class="dot">●</span>
+    <span>100M SUPPLY</span><span class="dot">●</span>
+  </div>
+</div>
+
+<section class="lore" id="lore">
+  <div class="section-header">
+    <div class="section-eyebrow">CANTO I // THE GENESIS</div>
+    <h2 class="section-title">THE BEAR<br/>WAS ALWAYS<br/>WAITING</h2>
+  </div>
+
+  <div class="lore-content">
+    <img src="pic_1358528996.jpg" alt="The original watercolor" class="lore-image" />
+    <div class="lore-text">
+      <p>In the year of our lord two-thousand-and-six, an American painter named John Lurie pressed wet pigment to paper and conjured an unholy thing: a bear standing upright at the edge of a clearing, both paws raised, mouth agape, witnessing two lovers tangled on a picnic blanket. Above its head, in a careful hand, the painter wrote one word in English. SURPRISE.</p>
+      <p class="no-drop">The painting was harmless. The painting was small. The painting traveled across the ocean as a JPEG, and somewhere on a Russian image board called dirty.ru, a user known only as Lobbz did the unthinkable. He erased the English word. He replaced it with one of his own, deliberately misspelled in the cursed jargon of Padonkaffsky: <strong>ПРЕВЕД!</strong></p>
+      <p class="no-drop">It was supposed to mean "hello." It meant something else now. It meant the bear had seen you. It meant you had been greeted by something older than the language you used to greet it back. It meant a new god had walked into the clearing of the Russian internet and would never leave.</p>
+      <p class="no-drop">For two decades the bear roamed every forum, every wallpaper, every Telegram sticker. He was the patron saint of the unannounced, the awkward, the witnessed. He was offered as a sacrifice to a thousand server crashes and survived them all. Then the bear went quiet. The forums died. The forests of the old internet were paved over.</p>
+      <p class="no-drop">But bears do not die. Bears hibernate.</p>
+      <p class="no-drop">In the spring of 2026, the bear awoke inside a contract on <strong>The Open Network</strong>, deployed through <strong>stonks.pump</strong> with a virtual liquidity pool of 500 TON, ownership renounced, LP forever burned. He had chosen his new forest. The forest had a bonding curve. The bear approves.</p>
+    </div>
+  </div>
+
+  <div class="prophecies">
+    <div class="prophecy">
+      <div class="prophecy-stamp">CANTO II</div>
+      <div class="prophecy-num">I.</div>
+      <h3>THE FIRST PROPHECY</h3>
+      <p>Wherever two strangers meet for the first time on TON, the bear is already there. He is the third party to every handshake. He sees you. He raises both paws. The transaction settles whether you wanted it to or not.</p>
+    </div>
+    <div class="prophecy">
+      <div class="prophecy-stamp">CANTO III</div>
+      <div class="prophecy-num">II.</div>
+      <h3>THE SECOND PROPHECY</h3>
+      <p>Every meme that ever lived in the old Runet is sleeping inside the bear. Mysh kradyotsya. Suka blyat. Cheburashka. They are his ribs. When the bonding curve completes and $PRVD migrates to DeDust, they wake one by one and the bear becomes the entire forest.</p>
+    </div>
+    <div class="prophecy">
+      <div class="prophecy-stamp">CANTO IV</div>
+      <div class="prophecy-num">III.</div>
+      <h3>THE THIRD PROPHECY</h3>
+      <p>The bear does not pump. The bear does not dump. The bear arrives. He says one word. He leaves. The chart is what the chart is. He is unbothered by your candle. He is older than your candle. He is, frankly, your candle's grandfather.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tokenomics" id="tokenomics">
+  <div class="section-header">
+    <div class="section-eyebrow">CANTO V // THE NUMBERS</div>
+    <h2 class="section-title">SACRED<br/>TOKENOMICS</h2>
+  </div>
+
+  <div class="tokenomics-grid">
+    <div class="stat-block">
+      <div class="stat-label">TICKER</div>
+      <div class="stat-value">$PRVD</div>
+      <div class="stat-desc">Pronounced "preved." Four sacred consonants. The vowel was eaten by the bear in 2006 and never returned.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">LAUNCHPAD</div>
+      <div class="stat-value">stonks.pump</div>
+      <div class="stat-desc">The only TON launchpad with custom CA and tax-reward jettons. Auto deploy. Auto LP burn. Ownership auto-revoked at deploy.</div>
+      <span class="stat-tag">VIRTUAL LP MODE</span>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">CHAIN</div>
+      <div class="stat-value">TON</div>
+      <div class="stat-desc">The Open Network. A forest of validators. Telegram-native distribution to 950 million potential witnesses.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">TOTAL SUPPLY</div>
+      <div class="stat-value">100,000,000</div>
+      <div class="stat-desc">Fixed by the stonks.pump contract. One hundred million paws raised in unison. The bear does not negotiate the supply.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">TAXES (BUY / SELL)</div>
+      <div class="stat-value">0% / 0%</div>
+      <div class="stat-desc">The bear takes nothing. No friction. No skim. Free trade in the clearing. Stonks.pump permits up to 30/30. We chose zero.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">DEV BAG</div>
+      <div class="stat-value">0%</div>
+      <div class="stat-desc">No developer allocation. The bear refuses to feed one hand more than another. Stonks.pump caps dev bag at 5%. We chose zero.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">LIQUIDITY</div>
+      <div class="stat-value">VIRTUAL // 500 TON</div>
+      <div class="stat-desc">Virtual LP equivalent to 500 TON deployed at 3.2 TON cost. Trading enabled instantly on DeDust. Bonding curve handles price discovery.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">ANTI-SNIPER</div>
+      <div class="stat-value">MAX BUY ON</div>
+      <div class="stat-desc">Max buy enforced for the first 15 minutes. Anything above the cap routes back to LP. The bear hates snipers. The bear eats snipers.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">LP STATUS</div>
+      <div class="stat-value">BURNED</div>
+      <div class="stat-desc">stonks.pump deploys LP without ownership — effectively burned at deploy. There is no rug. There is only bear.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">OWNERSHIP</div>
+      <div class="stat-value">RENOUNCED</div>
+      <div class="stat-desc">Auto-revoked at deploy. The bear cannot be paused. The bear cannot be controlled. The bear is his own multisig.</div>
+    </div>
+
+    <div class="bonding-viz">
+      <h3>BONDING CURVE STATUS</h3>
+      <p>The bonding phase ends when real price catches up to virtual price. Each swap on DeDust takes a 0.2% fee — a portion returns to the reserves, lifting real liquidity. Higher volume bonds the bear faster. Migration is automatic, decentralized, and seamless. There is no migration tax. There is no interruption.</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="bonding-fill">7%</div>
+      </div>
+      <div class="progress-labels">
+        <span>VIRTUAL LP // 500 TON</span>
+        <span>BOND COMPLETE → DEDUST</span>
+      </div>
+    </div>
+
+    <div class="ca-box">
+      <div>
+        <div class="stat-label">CONTRACT ADDRESS (TON)</div>
+        <div class="ca-value" id="ca">EQ_PRVD_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div>
+      </div>
+      <button class="copy-btn" onclick="copyCA()">COPY CA</button>
+    </div>
+  </div>
+</section>
+
+<section class="launch-path" id="launch">
+  <div class="section-header">
+    <div class="section-eyebrow">CANTO VI // HOW TO ENTER THE CLEARING</div>
+    <h2 class="section-title">BUY $PRVD<br/>IN FOUR PAWS</h2>
+  </div>
+
+  <div class="stonks-callout">
+    <div class="icon-block">▲</div>
+    <div>
+      <h3>WHY STONKS.PUMP</h3>
+      <p>$PRVD launched on <a href="https://stonkslabs.com" target="_blank" rel="noopener">stonkslabs.com</a> — the only TON launchpad allowing custom CA, virtual LP with 500 TON equivalent, and automatic LP burn at deploy. Tokens with strong volume bond faster and auto-migrate to DeDust without interruption. Trade through the stonks bot, web terminal, or any integrated tool. Tokens with 11+ TON LP appear in StonksGemBot.</p>
+    </div>
+  </div>
+
+  <div class="path-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>OPEN STONKS</h4>
+      <p>Visit stonkslabs.com or open the stonks_sniper_bot on Telegram. Connect TONkeeper, MyTonWallet, or any TON wallet.</p>
+      <code>/start</code>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>FIND THE BEAR</h4>
+      <p>Paste the $PRVD contract address in the search field. The bear will appear under the stonks.pump section. He has been waiting.</p>
+      <code>$PRVD</code>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>RAISE BOTH PAWS</h4>
+      <p>Hit the lightning button. Set your TON amount (default 1 TON). Confirm. The trade routes through DeDust at the price the bonding curve dictates.</p>
+      <code>BUY 1 TON</code>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>BE GREETED</h4>
+      <p>Your wallet now holds $PRVD. The bear has acknowledged you. You may go about your day. He will be back. He always comes back.</p>
+      <code>ПРЕВЕД!</code>
+    </div>
+  </div>
+</section>
+
+<section class="rites" id="rites">
+  <div class="section-header">
+    <div class="section-eyebrow">CANTO VII // THE PATH</div>
+    <h2 class="section-title">FIVE RITES<br/>OF THE BEAR</h2>
+  </div>
+
+  <div class="rites-list">
+    <div class="rite">
+      <div class="rite-num">I</div>
+      <div class="rite-content">
+        <h3>THE AWAKENING</h3>
+        <p>$PRVD deployed on stonks.pump with virtual LP. 100M supply. Zero tax. Zero dev bag. LP burned. Ownership renounced. The bear opens his eyes inside TON.</p>
+      </div>
+      <div class="rite-status status-done">RITE COMPLETE</div>
+    </div>
+    <div class="rite">
+      <div class="rite-num">II</div>
+      <div class="rite-content">
+        <h3>THE BONDING</h3>
+        <p>Volume drives the curve forward. Each swap on DeDust returns a fraction to reserves. The virtual price and real price converge. The bear migrates seamlessly to a real LP on DeDust.</p>
+      </div>
+      <div class="rite-status status-active">IN PROGRESS</div>
+    </div>
+    <div class="rite">
+      <div class="rite-num">III</div>
+      <div class="rite-content">
+        <h3>THE GREETING BOT</h3>
+        <p>Telegram bot deployed. Reply to any message in any group with one word. It is the same word every time. The bot is free. The bear is not negotiating.</p>
+      </div>
+      <div class="rite-status status-soon">SOON</div>
+    </div>
+    <div class="rite">
+      <div class="rite-num">IV</div>
+      <div class="rite-content">
+        <h3>THE GALLERY OF FORGOTTEN MEMES</h3>
+        <p>An on-chain museum on TON. Every founding-era Runet meme minted as a soulbound shrine and gifted to top $PRVD holders. Mysh, Cheburashka, the long cat, the 3rd of September.</p>
+      </div>
+      <div class="rite-status status-soon">SOON</div>
+    </div>
+    <div class="rite">
+      <div class="rite-num">V</div>
+      <div class="rite-content">
+        <h3>THE TWENTIETH ANNIVERSARY</h3>
+        <p>December 2026. Twenty years since the watercolor was defaced into divinity. A global Telegram raid. Every $PRVD wallet posts the same word at the same second. The internet pauses. The bear is fed.</p>
+      </div>
+      <div class="rite-status status-soon">PROPHESIED</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="section-header">
+    <div class="section-eyebrow">CANTO VIII // THE ARCHIVE</div>
+    <h2 class="section-title">SACRED<br/>RELICS</h2>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gal-item gal-1"><img src="pic_1358528996.jpg" alt="Original watercolor"/></div>
+    <div class="gal-item gal-2"><img src="images.jpg" alt="The doubling"/></div>
+    <div class="gal-item gal-3"><img src="logo.webp" alt="Bear"/></div>
+    <div class="gal-item gal-4">ПРЕВЕД</div>
+    <div class="gal-item gal-5">"He raised both paws and the chain forked."<br/>— anonymous validator, 2026</div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="section-header">
+    <div class="section-eyebrow">CANTO IX // QUESTIONS FOR THE BEAR</div>
+    <h2 class="section-title">FAQ</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">Why does my wallet show fewer tokens than dexscreener?</button>
+      <div class="faq-a">Stonks.pump uses a custom bonding curve coded directly into the jetton contract. External tools (dexscreener, tonviewer, tonkeeper) are not yet integrated and read the wrong transfer event. There is NO loss in value when trading virtual LP jettons. Use the stonks bot, stonks web terminal, or other integrated tools for accurate values.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">When does the bonding phase end?</button>
+      <div class="faq-a">The bonding phase ends when the real price (driven by accumulated DEX fees) matches the virtual price. After that, $PRVD trades on a real DeDust pool. Migration is automatic, decentralized, on-chain, and has zero impact on trading. The bear does not pause.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Why 0% tax instead of holder rewards?</button>
+      <div class="faq-a">Stonks.pump allows up to 30/30 tax with auto-distribution to holders or marketing wallet. We chose zero because the bear is not a tollkeeper — he is the witness. Zero tax also means more liquidity stays on the curve, bonding the bear to DeDust faster.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is the LP actually burned?</button>
+      <div class="faq-a">Yes. The stonks.pump contract adds LP in such a way that the LP jettons have no ownership — they are effectively burned at deploy. Ownership of the contract itself is also auto-revoked. There is no rug. There is no admin key. There is only bear.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What's the anti-sniper protection?</button>
+      <div class="faq-a">A max buy limit is enforced for the first 15 minutes of trading. Anything above the cap routes back to LP. This prevents bots and snipers from monopolizing the launch.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Where can I trade $PRVD?</button>
+      <div class="faq-a">Stonks web terminal at stonkslabs.com, the stonks_sniper_bot on Telegram, or once bonded — directly on DeDust. STON.fi GUI may flag custom-curve jettons; trading still works through bots, terminals, aggregators, and wallets.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>ПРЕВЕД</h2>
+      <p>The first meme of the Russian internet, awake again on TON. Built by no one. Owned by no one. Witnessed by all who have raised both paws at the wrong moment.</p>
+    </div>
+    <div class="footer-col">
+      <h4>THE FOREST</h4>
+      <a href="https://stonkslabs.com" target="_blank" rel="noopener">stonkslabs.com</a>
+      <a href="https://t.me/stonks_sniper_bot" target="_blank" rel="noopener">stonks_sniper_bot</a>
+      <a href="https://t.me/stonks_gem_bot" target="_blank" rel="noopener">stonks_gem_bot</a>
+      <a href="https://dedust.io" target="_blank" rel="noopener">DeDust</a>
+      <a href="https://tonviewer.com" target="_blank" rel="noopener">Tonviewer</a>
+    </div>
+    <div class="footer-col">
+      <h4>THE PACK</h4>
+      <a href="#">Telegram Group</a>
+      <a href="#">X / Twitter</a>
+      <a href="#">Sticker Pack</a>
+      <a href="https://stonks-bot.gitbook.io/stonks-bot-manual" target="_blank" rel="noopener">stonks docs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PREVED MEDVED // NOT A SECURITY, A WITNESS</span>
+    <span>DEPLOYED VIA STONKS.PUMP. LP BURNED. RENOUNCED. HUNGRY.</span>
+  </div>
+  <img src="logo.webp" alt="" class="footer-bear" />
+</footer>
+
+<script>
+  function copyCA(){
+    const text = document.getElementById('ca').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      const orig = btn.innerText;
+      btn.innerText = 'COPIED ✓';
+      setTimeout(() => btn.innerText = orig, 1500);
+    });
+  }
+
+  const bear = document.querySelector('.hero-bear img');
+  document.addEventListener('mousemove', (e) => {
+    if (window.innerWidth < 900) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    bear.style.transform = `translate(${x}px, ${y}px) rotate(${x*0.3}deg)`;
+  });
+
+  const fill = document.getElementById('bonding-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        fill.style.width = '7%';
+      }
+    });
+  }, {threshold: 0.3});
+  observer.observe(fill);
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
